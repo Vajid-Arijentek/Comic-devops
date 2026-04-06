@@ -1,0 +1,273 @@
+:root {
+  --comic-yellow: #fde047;
+  --comic-red: #ef4444;
+  --comic-blue: #3b82f6;
+  --comic-cyan: #22d3ee;
+  --comic-black: #111827;
+  --comic-bg: #fffbf0;
+}
+
+* { box-sizing: border-box; }
+html, body, #__next { height: 100%; margin: 0; }
+
+body {
+  font-family: "Comic Sans MS", "Chalkboard SE", "Marker Felt", sans-serif;
+  background-color: var(--comic-yellow);
+  background-image: radial-gradient(var(--comic-red) 15%, transparent 16%), radial-gradient(var(--comic-red) 15%, transparent 16%);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  color: var(--comic-black);
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-root {
+  min-height: 100vh;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.card {
+  width: 100%;
+  max-width: 1000px;
+  background: var(--comic-bg);
+  border: 5px solid var(--comic-black);
+  border-radius: 4px;
+  box-shadow: 12px 12px 0px var(--comic-black);
+  padding: 32px;
+  position: relative;
+}
+
+.hero-section {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background: var(--comic-cyan);
+  border: 4px solid var(--comic-black);
+  padding: 20px;
+  margin-bottom: 30px;
+  border-radius: 8px;
+  box-shadow: inset -6px -6px 0px rgba(0,0,0,0.1);
+  transform: rotate(-1deg);
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-image {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 4px solid var(--comic-black);
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 4px 4px 0px var(--comic-black);
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--comic-red);
+  text-shadow: 3px 3px 0px var(--comic-black), -1px -1px 0px var(--comic-black), 1px -1px 0px var(--comic-black), -1px 1px 0px var(--comic-black), 1px 1px 0px var(--comic-black);
+  margin: 0 0 10px 0;
+  letter-spacing: 2px;
+  line-height: 1.1;
+  transform: rotate(-2deg);
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  font-weight: bold;
+  background: #fff;
+  display: inline-block;
+  padding: 4px 12px;
+  border: 3px solid var(--comic-black);
+  box-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+  transform: rotate(1deg);
+  margin: 0;
+}
+
+.stories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.story-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  background: #fff;
+  border: 4px solid var(--comic-black);
+  box-shadow: 8px 8px 0px var(--comic-black);
+  transition: transform 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+  height: 100%;
+}
+
+.story-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 12px 12px 0px var(--comic-black);
+}
+
+.story-card .cover {
+  height: 200px;
+  background: #e5e7eb;
+  border-bottom: 4px solid var(--comic-black);
+  position: relative;
+  overflow: hidden;
+}
+
+.story-card .cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.meta {
+  padding: 16px;
+  background: var(--comic-yellow);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meta strong {
+  font-size: 1.4rem;
+  text-transform: uppercase;
+}
+
+.meta .author {
+  font-weight: bold;
+  opacity: 0.8;
+}
+
+/* Reader Styles */
+.reader-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border: 4px solid var(--comic-black);
+  box-shadow: 6px 6px 0px var(--comic-black);
+  padding: 12px 20px;
+  margin-bottom: 24px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.reader-header button, .reader-header a {
+  background: var(--comic-red);
+  color: #fff;
+  border: 3px solid var(--comic-black);
+  padding: 8px 16px;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 3px 3px 0px var(--comic-black);
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: transform 0.1s;
+}
+
+.reader-header button:active, .reader-header a:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--comic-black);
+}
+.reader-header button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 3px 3px 0px var(--comic-black);
+}
+
+.reader-header .center {
+  text-align: center;
+}
+
+.story-title {
+  font-size: 1.4rem;
+  color: var(--comic-blue);
+  text-shadow: 1px 1px 0 var(--comic-black);
+}
+
+.story-author {
+  font-size: 1rem;
+}
+
+.reader-header .right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.comic-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel {
+  background: #fff;
+  border: 5px solid var(--comic-black);
+  box-shadow: 8px 8px 0px var(--comic-black);
+  padding: 30px;
+  position: relative;
+}
+
+.panel-title {
+  font-size: 2rem;
+  text-transform: uppercase;
+  color: var(--comic-blue);
+  margin: 0 0 16px 0;
+  text-shadow: 2px 2px 0 var(--comic-black);
+  transform: rotate(-1deg);
+}
+
+.panel-text {
+  font-size: 1.4rem;
+  line-height: 1.4;
+  background: #f9fafb;
+  padding: 20px;
+  border: 3px solid var(--comic-black);
+  border-radius: 20px;
+  position: relative;
+  margin: 0;
+}
+
+.panel-text::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 30px;
+  border-width: 20px 20px 0 0;
+  border-style: solid;
+  border-color: var(--comic-black) transparent transparent transparent;
+}
+.panel-text::before {
+  content: '';
+  position: absolute;
+  bottom: -14px;
+  left: 33px;
+  border-width: 14px 14px 0 0;
+  border-style: solid;
+  border-color: #f9fafb transparent transparent transparent;
+  z-index: 1;
+}
+
+@media (max-width: 640px) {
+  .hero-section {
+    flex-direction: column;
+    text-align: center;
+  }
+}
